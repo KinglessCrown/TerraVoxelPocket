@@ -1,4 +1,4 @@
-**Created by The Kindest (@qeul)**
+**Created by The Kindest (Discord: `@qeul`)**
 
 OpenGL / OpenGL ES compatibility and mobile performance companion mod for **3D Terraria (`TerraVoxel`)**, built for **TML-Pocket Launcher** and OpenGL players. Built against tModLoader `v2026.10.3.1` (`weakReferences = TerraVoxel`, `sortAfter = TerraVoxel`, `side = Client`).
 

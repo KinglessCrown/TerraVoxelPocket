@@ -1,6 +1,6 @@
 # TerraVoxel Pocket Optimizer (`TerraVoxelPocket`)
 
-**Created by The Kindest (@qeul)**
+**Created by The Kindest (Discord: `@qeul`)**
 
 An OpenGL / OpenGL ES compatibility and mobile performance companion mod for **3D Terraria (`TerraVoxel`)**, built specifically for **TML-Pocket Launcher** and OpenGL players.
 
@@ -43,5 +43,5 @@ An OpenGL / OpenGL ES compatibility and mobile performance companion mod for **3
 ---
 
 ## Credits
-- **Created by:** The Kindest (@qeul)
+- **Created by:** The Kindest (Discord: `@qeul`) / @KinglessCrown
 - **Original 3D Terraria Mod (`TerraVoxel`):** ambatuzeus / TerraVoxel team
