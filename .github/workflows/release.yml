@@ -47,6 +47,8 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           gh release create "$TAG" tml_save/Mods/TerraVoxelPocket.tmod \
+            -R "${{ github.repository }}" \
             --title "TerraVoxel Pocket Optimizer $TAG (OpenGL & Mobile)" \
             --notes-file ModSources/TerraVoxelPocket/RELEASE_NOTES.md || \
-          gh release upload "$TAG" tml_save/Mods/TerraVoxelPocket.tmod --clobber
+          gh release upload "$TAG" tml_save/Mods/TerraVoxelPocket.tmod \
+            -R "${{ github.repository }}" --clobber
