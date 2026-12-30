@@ -1,0 +1,18 @@
+OpenGL compatibility and mobile optimization companion mod for 3D Terraria (TerraVoxel), tailored for TML-Pocket Launcher and OpenGL / OpenGL ES devices.
+
+Created by The Kindest (@qeul).
+Does not modify or redistribute TerraVoxel files — applies lightweight runtime patches cleanly after TerraVoxel loads.
+
+OpenGL / TML-Pocket Fixes:
+- Removes unsupported GL_TEXTURE_LOD_BIAS (-0.5) on block samplers (fixes GL_INVALID_ENUM on OpenGL ES / GL4ES).
+- Replaces SetDataOptions.NoOverwrite uploads in ObjectCardBatch with a single Discard upload.
+- Configurable SpriteGuard mode (disable or compact VBO pool from 656 down to 72 buffers) to prevent OpenGL ES UI crashes and VRAM thrashing.
+- Safely blocks DX9 ps_3_0 / R32F float shadow-map shaders (SceneShaders) on OpenGL ES.
+- Disables fragile 2-stream SkinnedEffect entity outlines, HeatPass distortion RT, and RearCamera double-render pass.
+
+Mobile Performance Optimizations:
+- Unlocks Resolution Scale down to 25% (normally clamped at 50%).
+- Unlocks Render Distance and Dynamic Render Distance down to 2 chunks (normally clamped at 4).
+- Disables per-frame static VertexBuffer.SetData foliage sway stalls.
+- Throttles per-frame chunk mesh upload vertex budgets and background worker thread count for big.LITTLE mobile CPUs.
+- Disables the ~26 MB chipped block edges atlas and 3D title screen background to save RAM/VRAM.

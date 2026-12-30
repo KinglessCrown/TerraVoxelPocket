@@ -1,0 +1,7 @@
+displayName = TerraVoxel Pocket Optimizer (OpenGL & Mobile)
+author = The Kindest (@qeul)
+version = 1.0.0
+weakReferences = TerraVoxel
+sortAfter = TerraVoxel
+side = Client
+homepage = https://github.com/KinglessCrown/TerraVoxelPocket

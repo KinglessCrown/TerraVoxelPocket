@@ -1,0 +1,112 @@
+Mods: {
+	TerraVoxelPocket: {
+		Configs: {
+			PocketOptConfig: {
+				DisplayName: TerraVoxel Pocket Optimizer
+
+				Headers: {
+					OpenGLCompatibility: OpenGL / TML-Pocket Compatibility
+					MobilePerformance: Mobile Performance & Memory
+				}
+
+				FixSamplerLodBias: {
+					Label: Fix Block Sampler LOD Bias (OpenGL ES)
+					Tooltip: Removes MipMapLevelOfDetailBias (-0.5) on block textures, which triggers GL_INVALID_ENUM on OpenGL ES / GL4ES mobile drivers.
+				}
+
+				UseMipmapsOnOpenGL: {
+					Label: Keep Block Mipmaps (No LOD Bias)
+					Tooltip: Uses PointMipLinear with 0.0 LOD bias instead of pure Point filtering. Off is faster and safer on mobile GPUs.
+				}
+
+				FixObjectCardBatchNoOverwrite: {
+					Label: Fix ObjectCardBatch NoOverwrite Uploads
+					Tooltip: Combines object and glow card vertices into a single Discard upload per frame instead of SetDataOptions.NoOverwrite (prevents OpenGL stalls/corruption).
+				}
+
+				SpriteGuardBehavior: {
+					Label: OpenGL SpriteGuard Mode
+					Tooltip:
+						'''
+						Controls TerraVoxel's OpenGL SpriteBatch VBO hack:
+						- Disable: Recommended for TML-Pocket / OpenGL ES (avoids NoOverwrite calls and 656 pooled VBOs).
+						- CompactPool: Keeps SpriteGuard active if UI flickers as stripes, but shrinks the VBO pool from 656 down to 72 buffers.
+						- TerraVoxelDefault: Leaves TerraVoxel's original 656-buffer pool untouched.
+						'''
+				}
+
+				DisableUnsafeDX9Shaders: {
+					Label: Block Unsafe DX9 Shaders on OpenGL
+					Tooltip: Prevents TerraVoxel's Scene.fxc (ps_3_0 tex2Dgrad + R32F float shadow maps) from initializing and crashing OpenGL ES drivers.
+				}
+
+				DisableEntityOutlines: {
+					Label: Disable SkinnedEffect Entity Outlines
+					Tooltip: Disables 2-stream vertex buffer SkinnedEffect creature outlines. Saves VRAM, draw calls, and avoids OpenGL ES multi-stream crashes.
+				}
+
+				DisableHeatDistortion: {
+					Label: Disable Desert/Hell Heat Distortion Pass
+					Tooltip: Skips allocating a second full-resolution RenderTarget2D and post-process screen pass in hot biomes.
+				}
+
+				DisableRearCameraPass: {
+					Label: Disable Rear Camera Second Render Pass
+					Tooltip: Prevents rendering the entire 3D world twice into a PreserveContents Depth24Stencil8 target.
+				}
+
+				ResolutionScaleOverride: {
+					Label: Resolution Scale Override (%)
+					Tooltip: Unlocks resolution scaling down to 25% (TerraVoxel normally stops at 50%). Set to 0 to use TerraVoxel's own Resolution Scale slider.
+				}
+
+				MaxRenderDistance: {
+					Label: Max Render Distance (Chunks)
+					Tooltip: Hard cap on loaded and rendered chunk radius (down to 2 chunks for low-end mobile devices).
+				}
+
+				MinDynamicRenderDistance: {
+					Label: Min Dynamic Render Distance (Chunks)
+					Tooltip: Allows TerraVoxel's Dynamic Render Distance to drop down to 2-3 chunks during heavy combat or boss fights instead of stopping at 4.
+				}
+
+				DisableBlockSwayUploads: {
+					Label: Disable Foliage Sway VBO Re-Uploads
+					Tooltip: Stops calling VertexBuffer.SetData on static chunk buffers every frame for swaying plants, eliminating mobile OpenGL pipeline stalls.
+				}
+
+				ChunkUploadVertexBudget: {
+					Label: Per-Frame Chunk Upload Vertex Budget
+					Tooltip: Caps vertices uploaded to the GPU per frame (TerraVoxel default is 300,000). Lower values (e.g. 40,000-80,000) smooth out stutter while moving.
+				}
+
+				MaxWorldWorkerJobs: {
+					Label: Max Background Meshing Jobs
+					Tooltip: Limits concurrent chunk generation/meshing threads (TerraVoxel uses up to 6). Setting 1-2 reduces thermal throttling and GC pauses on mobile CPUs.
+				}
+
+				DisableChippedBlockEdges: {
+					Label: Disable Chipped Block Edges Atlas
+					Tooltip: Keeps UnevenEdges off, saving ~26+ MB of uncompressed mipmapped VRAM and an extra per-chunk render pass.
+				}
+
+				Disable3DMenuBackground: {
+					Label: Disable 3D Title Menu Background
+					Tooltip: Prevents building a 3D world and 1024x1024 atlas on the main menu before you even load a save.
+				}
+
+				ApplyMobileDefaultsToTerraVoxel: {
+					Label: Auto-Apply Mobile Defaults to TerraVoxel
+					Tooltip: Automatically sets mobile-friendly TerraVoxel config options (Culling On, 3D Clouds Off, Contact Shadows Off, Lighter Combat On, Dynamic Render Distance On).
+				}
+			}
+
+			SpriteGuardMode: {
+				Tooltip: ""
+				Disable.Label: Disable (Recommended for TML-Pocket)
+				CompactPool.Label: Compact Pool (72 VBOs)
+				TerraVoxelDefault.Label: TerraVoxel Default (656 VBOs)
+			}
+		}
+	}
+}
