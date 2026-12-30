@@ -1,0 +1,52 @@
+name: Build and Release .tmod
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mod source
+        uses: actions/checkout@v4
+        with:
+          path: ModSources/TerraVoxelPocket
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Download tModLoader v2026.10.3.1 toolchain
+        run: |
+          mkdir -p tml tml_save
+          curl -fsSL -o tml/tModLoader.zip "https://github.com/tModLoader/tModLoader/releases/download/v2026.10.3.1/tModLoader.zip"
+          unzip -q tml/tModLoader.zip -d tml/extracted
+          cat << EOF > ModSources/tModLoader.targets
+          <Project>
+            <Import Project="${{ github.workspace }}/tml/extracted/tMLMod.targets" />
+          </Project>
+          EOF
+
+      - name: Build TerraVoxelPocket.tmod
+        run: |
+          dotnet build ModSources/TerraVoxelPocket/TerraVoxelPocket.csproj -c Release \
+            -p:ExtraBuildModFlags="-tmlsavedirectory ${{ github.workspace }}/tml_save"
+          ls -lh tml_save/Mods/TerraVoxelPocket.tmod
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "$TAG" tml_save/Mods/TerraVoxelPocket.tmod \
+            --title "TerraVoxel Pocket Optimizer $TAG (OpenGL & Mobile)" \
+            --notes-file ModSources/TerraVoxelPocket/RELEASE_NOTES.md || \
+          gh release upload "$TAG" tml_save/Mods/TerraVoxelPocket.tmod --clobber
